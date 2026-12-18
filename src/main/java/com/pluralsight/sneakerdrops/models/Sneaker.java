@@ -6,6 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 
 import java.math.BigDecimal;
 
@@ -20,12 +23,16 @@ public class Sneaker {
     @Column(name = "sneaker_id")
     private int sneakerId;
 
+    @NotBlank(message = "A brand is required")
     @Column(name = "brand")
     private String brand;
 
+    @NotBlank(message = "A model is required")
     @Column(name = "model")
     private String model;
 
+    @NotNull(message = "A price is required")
+    @PositiveOrZero(message = "The price can not be negative")
     @Column(name = "price")
     private BigDecimal price;
 

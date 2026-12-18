@@ -2,6 +2,7 @@ package com.pluralsight.sneakerdrops.controllers;
 
 import com.pluralsight.sneakerdrops.models.Sneaker;
 import com.pluralsight.sneakerdrops.service.SneakerService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -66,7 +67,7 @@ public class SneakerController {
 
     // POST /sneakers: creates a sneaker from the JSON body and answers 201 with the new row and its id.
     @PostMapping
-    public ResponseEntity<Sneaker> create(@RequestBody Sneaker sneaker) {
+    public ResponseEntity<Sneaker> create(@Valid @RequestBody Sneaker sneaker) {
         Sneaker saved = sneakerService.create(sneaker);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
