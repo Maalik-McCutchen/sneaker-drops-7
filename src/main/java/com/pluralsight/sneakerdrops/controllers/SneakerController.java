@@ -74,7 +74,7 @@ public class SneakerController {
 
     // PUT /sneakers/{id}: replaces every field of one sneaker and answers 200 with the saved sneaker.
     @PutMapping("/{id}")
-    public Sneaker update(@PathVariable int id, @RequestBody Sneaker sneaker) {
+    public Sneaker update(@PathVariable int id, @Valid @RequestBody Sneaker sneaker) {
         Sneaker saved = sneakerService.update(id, sneaker);
         if (saved == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No sneaker with id " + id);
